@@ -1,64 +1,66 @@
 'use client'
+
+import React from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import {
-  LayoutDashboard, Users, Zap, MessageSquare, Settings, Radio
-} from 'lucide-react'
-import clsx from 'clsx'
+import { LayoutDashboard, Users, Zap, Radio, MessageSquare } from 'lucide-react'
+import { cn } from '@/lib/utils'
 
-const nav = [
-  { href: '/dashboard',  label: 'Dashboard',    icon: LayoutDashboard },
-  { href: '/leads',      label: 'Leads',         icon: Users },
-  { href: '/sdr',        label: 'Fila SDR',       icon: Zap },
-  { href: '/instances',  label: 'Instâncias',    icon: Radio },
-  { href: '/settings',   label: 'Clarisse',      icon: MessageSquare },
-  { href: '/config',     label: 'Config',        icon: Settings },
+const NAV_ITEMS = [
+  { href: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
+  { href: '/leads', icon: Users, label: 'Leads' },
+  { href: '/sdr', icon: Zap, label: 'Fila SDR' },
+  { href: '/instances', icon: Radio, label: 'Instâncias' },
+  { href: '/settings', icon: MessageSquare, label: 'Clarisse' },
 ]
 
-export default function Sidebar() {
-  const path = usePathname()
+export function Sidebar() {
+  const pathname = usePathname()
+
   return (
-    <aside className="w-56 shrink-0 border-r border-bg-border bg-bg-surface flex flex-col h-screen sticky top-0">
-      {/* Logo */}
-      <div className="px-5 py-5 border-b border-bg-border">
-        <div className="flex items-center gap-2">
-          <div className="w-7 h-7 rounded bg-brand flex items-center justify-center">
-            <span className="text-bg-base font-mono font-medium text-sm">C</span>
-          </div>
-          <div>
-            <p className="text-sm font-medium text-ink-primary leading-none">Clarisse</p>
-            <p className="text-xs text-ink-muted font-mono">Vallor System</p>
-          </div>
+    <aside className="w-[224px] h-screen flex flex-col bg-[#111113] border-r border-[#2A2A2F] shrink-0 sticky top-0">
+      {/* Logo & Header */}
+      <div className="p-6 flex items-center gap-3">
+        <div className="w-8 h-8 rounded bg-[#00E5A0] flex items-center justify-center text-white font-bold text-lg shadow-[0_0_15px_rgba(0,229,160,0.3)]">
+          C
+        </div>
+        <div className="flex flex-col">
+          <span className="text-white font-bold tracking-wide leading-tight">Clarisse</span>
+          <span className="text-[#8F8F99] text-[10px] uppercase tracking-wider font-semibold leading-tight mt-0.5">
+            Vallor System
+          </span>
         </div>
       </div>
 
-      {/* Nav */}
-      <nav className="flex-1 px-3 py-4 space-y-0.5 overflow-y-auto">
-        {nav.map(({ href, label, icon: Icon }) => {
-          const active = path === href || path.startsWith(href + '/')
+      {/* Navigation */}
+      <nav className="flex-1 px-3 py-4 space-y-1">
+        {NAV_ITEMS.map((item) => {
+          const isActive = pathname === item.href
+          const Icon = item.icon
+
           return (
             <Link
-              key={href}
-              href={href}
-              className={clsx(
-                'flex items-center gap-3 px-3 py-2.5 rounded-md text-sm transition-all',
-                active
-                  ? 'bg-brand/10 text-brand border border-brand/20'
-                  : 'text-ink-secondary hover:text-ink-primary hover:bg-bg-raised'
+              key={item.href}
+              href={item.href}
+              className={cn(
+                "flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 border",
+                isActive 
+                  ? "bg-[#00E5A0]/10 text-[#00E5A0] border-[#00E5A0]/20 border-l-2 border-l-[#00E5A0]" 
+                  : "border-transparent text-[#8F8F99] hover:text-white hover:bg-[#1C1C1F]"
               )}
             >
-              <Icon size={15} className="shrink-0" />
-              <span className="font-medium">{label}</span>
+              <Icon size={18} className={cn(isActive ? "text-[#00E5A0]" : "text-[#8F8F99]")} />
+              {item.label}
             </Link>
           )
         })}
       </nav>
 
-      {/* Status indicator */}
-      <div className="px-5 py-4 border-t border-bg-border">
-        <div className="flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-brand animate-pulse-brand" />
-          <span className="text-xs font-mono text-ink-secondary">Sistema ativo</span>
+      {/* Footer */}
+      <div className="p-6 border-t border-[#2A2A2F] mt-auto">
+        <div className="flex items-center gap-2 text-xs font-mono text-[#8F8F99]">
+          <div className="w-2 h-2 rounded-full bg-[#00E5A0] animate-pulse shadow-[0_0_8px_rgba(0,229,160,0.6)]" />
+          Sistema ativo
         </div>
       </div>
     </aside>
