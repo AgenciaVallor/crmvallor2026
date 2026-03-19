@@ -1,0 +1,16 @@
+{
+  "crons": [
+    {
+      "path": "/api/dispatch",
+      "schedule": "*/10 8-20 * * 1-6"
+    },
+    {
+      "path": "/api/followup",
+      "schedule": "0 9,12,15,18 * * 1-6"
+    },
+    {
+      "path": "/api/reset-daily",
+      "schedule": "0 0 * * *"
+    }
+  ]
+}
